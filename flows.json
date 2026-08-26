@@ -1,0 +1,433 @@
+[
+    {
+        "id": "199d9aedd137b2fb",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f1904740714f35ce",
+        "type": "io7-hub",
+        "name": "io7 App ID",
+        "host": "mqtt",
+        "useTLS": false,
+        "knownPort": true,
+        "port": "1883",
+        "tls": "",
+        "clientid": ""
+    },
+    {
+        "id": "98ba909a65250459",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "7197f335b5b36e69",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e36fce995a1b2574",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "98ba909a65250459",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "7197f335b5b36e69",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "2d63decc1efdfb8f",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "e36fce995a1b2574",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "1039a5d71699af89",
+        "type": "io7 out",
+        "z": "199d9aedd137b2fb",
+        "authentication": "f1904740714f35ce",
+        "name": "",
+        "deviceId": "lamp1",
+        "cmd": "power",
+        "fmt": "json",
+        "qos": "0",
+        "retain": "false",
+        "x": 730,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "a7e2e28a4e517a7f",
+        "type": "io7 in",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "deviceId": "button1",
+        "authentication": "f1904740714f35ce",
+        "evt": "status",
+        "fmt": "json",
+        "qos": "0",
+        "allDevices": false,
+        "allEvents": false,
+        "allFormats": false,
+        "x": 170,
+        "y": 280,
+        "wires": [
+            [
+                "30246946a7c3e16a"
+            ]
+        ]
+    },
+    {
+        "id": "30246946a7c3e16a",
+        "type": "function",
+        "z": "199d9aedd137b2fb",
+        "name": "Push",
+        "func": "if (msg.payload.d.button !== 'pushed') {\n    return;\n}\n\nmsg.payload = {\n    d : {\n        lamp : \"toggle\"\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 280,
+        "wires": [
+            [
+                "1039a5d71699af89"
+            ]
+        ]
+    },
+    {
+        "id": "88a2386201a70c4e",
+        "type": "io7 in",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "deviceId": "lamp1",
+        "authentication": "f1904740714f35ce",
+        "evt": "status",
+        "fmt": "json",
+        "qos": "0",
+        "allDevices": false,
+        "allEvents": false,
+        "allFormats": false,
+        "x": 170,
+        "y": 220,
+        "wires": [
+            [
+                "1697d3bf9dc92fa3"
+            ]
+        ]
+    },
+    {
+        "id": "b70fefc182b8562d",
+        "type": "ui-switch",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "label": "Switch",
+        "group": "2d63decc1efdfb8f",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "on",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "off",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 450,
+        "y": 220,
+        "wires": [
+            [
+                "ee0404f587e35e72"
+            ]
+        ]
+    },
+    {
+        "id": "1697d3bf9dc92fa3",
+        "type": "function",
+        "z": "199d9aedd137b2fb",
+        "name": "lamp in",
+        "func": "msg.payload = msg.payload.d.lamp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 220,
+        "wires": [
+            [
+                "b70fefc182b8562d"
+            ]
+        ]
+    },
+    {
+        "id": "ee0404f587e35e72",
+        "type": "function",
+        "z": "199d9aedd137b2fb",
+        "name": "lamp out",
+        "func": "msg.payload = {\n    d : {\n        lamp : msg.payload\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 220,
+        "wires": [
+            [
+                "1039a5d71699af89"
+            ]
+        ]
+    },
+    {
+        "id": "ac020a710ee3feb4",
+        "type": "io7 in",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "deviceId": "lux1",
+        "authentication": "f1904740714f35ce",
+        "evt": "status",
+        "fmt": "json",
+        "qos": "0",
+        "allDevices": false,
+        "allEvents": false,
+        "allFormats": false,
+        "x": 170,
+        "y": 160,
+        "wires": [
+            [
+                "63348f6e02e3f9a1",
+                "f4e9493fbc37ffef"
+            ]
+        ]
+    },
+    {
+        "id": "f4e9493fbc37ffef",
+        "type": "function",
+        "z": "199d9aedd137b2fb",
+        "name": "Lux",
+        "func": "let evt1 = { d: {} };\n\nif (msg.payload.d.lux > 800) {\n    evt1.d.lamp = 'off';\n} else {\n    evt1.d.lamp = 'on';\n}\n\nreturn {payload: evt1};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 160,
+        "wires": [
+            [
+                "d9a4d4e348ff3f2f"
+            ]
+        ]
+    },
+    {
+        "id": "d9a4d4e348ff3f2f",
+        "type": "gate",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "controlTopic": "control",
+        "defaultState": "closed",
+        "openCmd": "open",
+        "closeCmd": "close",
+        "toggleCmd": "toggle",
+        "defaultCmd": "default",
+        "statusCmd": "status",
+        "persist": false,
+        "storeName": "memory",
+        "x": 570,
+        "y": 160,
+        "wires": [
+            [
+                "1039a5d71699af89"
+            ]
+        ]
+    },
+    {
+        "id": "c533c315c1f3fe4c",
+        "type": "ui-switch",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "label": "Auto",
+        "group": "2d63decc1efdfb8f",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "open",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "close",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "dc9b2fdc22cb9bc6"
+            ]
+        ]
+    },
+    {
+        "id": "dc9b2fdc22cb9bc6",
+        "type": "function",
+        "z": "199d9aedd137b2fb",
+        "name": "auto",
+        "func": "msg.topic = 'control';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 100,
+        "wires": [
+            [
+                "d9a4d4e348ff3f2f"
+            ]
+        ]
+    },
+    {
+        "id": "63348f6e02e3f9a1",
+        "type": "ui-gauge",
+        "z": "199d9aedd137b2fb",
+        "name": "",
+        "group": "2d63decc1efdfb8f",
+        "order": 0,
+        "value": "payload.d.lux",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "조도",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "400",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "750",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1200",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 310,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    }
+]

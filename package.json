@@ -1,0 +1,12 @@
+{
+    "name": "Project05",
+    "description": "3. io7 IoT Lamp with Switch and Lux Sensor with Automation Control",
+    "version": "0.0.1",
+    "dependencies": {},
+    "node-red": {
+        "settings": {
+            "flowFile": "flows.json",
+            "credentialsFile": "flows_cred.json"
+        }
+    }
+}
